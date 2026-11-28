@@ -1,75 +1,148 @@
-# SHIFY
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/icon.png" width="128" alt="SHIFY icon: a lime tile with a heavy S and an amber dot" />
+</p>
 
-**Any file. A new form.**
+<h1 align="center">SHIFY<span>.</span></h1>
 
-SHIFY is an offline-first Android file converter (`io.github.adhyangupta948.shify`) built with Kotlin, Jetpack Compose, Android Media/Bitmap APIs, and dynamically linked LGPL v3.0 FFmpeg 8.1. Everything converts directly on your device—no uploads, no accounts, no trackers.
+<p align="center">
+  <b>Files change shape. Nothing ever leaves your phone.</b>
+</p>
 
-## Privacy Guarantee
+<p align="center">
+  <a href="https://github.com/AdhyanGupta948/shify/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/AdhyanGupta948/shify?color=C8FF2E&labelColor=12101A" /></a>
+  <img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-C8FF2E?labelColor=12101A" />
+  <img alt="INTERNET permission: none" src="https://img.shields.io/badge/INTERNET_permission-none-FFB020?labelColor=12101A" />
+  <img alt="Android 8.0 and up" src="https://img.shields.io/badge/Android-8.0%2B-C8FF2E?labelColor=12101A" />
+</p>
 
-- **No network access:** `android.permission.INTERNET` and `android.permission.ACCESS_NETWORK_STATE` are stripped with `tools:node="remove"` during manifest merging.
-- **No analytics or crash SDKs:** Zero Firebase, Google Play Services, or proprietary SDKs.
-- **Original files untouched:** Source files are never renamed or overwritten. Outputs save as `shify_converted_<original>.<ext>` into `Internal Storage/DCIM/SHIFY Conversations` (`Music/SHIFY Conversations` for audio on Android 10+) or any Storage Access Framework folder you pick.
+---
 
-## Screenshots
+## What is this?
+
+SHIFY is an Android app that turns one kind of file into another. A JPG into a WEBP. A WAV into a FLAC. A MOV into an MP4. That's the whole job, and it does it without ever asking the internet for permission, because it doesn't have any.
+
+No upload spinner. No "sign in to continue". No mystery website holding your holiday photos "for 24 hours". You hand it a file, it hands one back in a new shape, and your phone did the work.
+
+## Why does this exist?
+
+Because most file converters are one of three things:
+
+1. A website that uploads your files to somebody else's server.
+2. An app that shows you an ad after every single conversion.
+3. A tool that wants an account before it will turn a PNG into a JPG.
+
+SHIFY is none of those. It's a lime-green tile with an S on it, and it minds its own business.
+
+## Take a look
 
 <p align="center">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01_splash.png" width="180" alt="Splash" />
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02_studio.png" width="180" alt="Studio" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03_log.png" width="180" alt="Activity Log" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04_formats.png" width="180" alt="Formats" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03_log.png" width="180" alt="Activity log" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04_formats.png" width="180" alt="Supported formats" />
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/05_settings.png" width="180" alt="Settings" />
 </p>
 
-## Supported Formats
+## How it works
 
-| Family | Formats | Engine | Options |
+1. **Feed it.** Open the Studio and tap the big lime `+`. Pick a file (or a few) from your gallery or your files.
+2. **Pick a shape.** SHIFY shows you what the file can become, and how big the result will be. Drag the quality slider and watch the estimate move.
+3. **Shift.** Hit the button. A notification keeps you posted, even if you leave the app. When it's done, you get a stamp that says so.
+
+Your originals are never touched. Results are saved as `shify_converted_<original name>.<ext>`, into `DCIM/SHIFY Conversations` for images and video, `Music/SHIFY Conversations` for audio (Android 10+), or any folder you choose with the system folder picker.
+
+## What can it shift?
+
+| Family | Formats | How | Knobs |
 |---|---|---|---|
-| **Images** | `JPG` / `JPEG`, `PNG`, `WEBP`, `BMP` | Android `Bitmap` + BMP encoder | Quality (`1–100`), max-edge resize (`ORIG`, `2048px`, `1080px`, `720px`), preserve/strip EXIF, white alpha flatten for non-alpha targets |
-| **Audio** | `MP3`, `WAV`, `FLAC`, `AAC`, `OGG` | FFmpeg (`libmp3lame`, `pcm_s16le`, `flac`, `aac`, `libvorbis`) | Bitrate (`128k–320k`), sample rate (`ORIG`, `44.1k`, `48k`), channels (`ORIG`, `STEREO`, `MONO`) |
-| **Video** | `MP4`, `MOV`, `MKV`, `WEBM` | FFmpeg + MediaCodec (`H.264`, `H.265/HEVC`, `VP8`, `VP9`, `MPEG-4`) | Codec selection, resolution (`ORIG`, `1080p`, `720p`, `480p`), FPS (`ORIG`, `24`, `30`, `60`), bitrate, audio track toggle |
+| **Images** | JPG, PNG, WEBP, BMP | Android's own `Bitmap` tools | Quality (1 to 100), max size (original, 2048, 1080, 720 px), keep or strip EXIF, white background when the target has no transparency |
+| **Audio** | MP3, WAV, FLAC, AAC, OGG | FFmpeg | Bitrate (128k to 320k), sample rate (original, 44.1k, 48k), channels (original, stereo, mono) |
+| **Video** | MP4, MOV, MKV, WEBM | FFmpeg + the phone's hardware codecs | Codec (H.264, H.265, VP8, VP9, MPEG-4), resolution (original, 1080p, 720p, 480p), FPS (original, 24, 30, 60), bitrate, audio on or off |
 
-## Install and Update
+## Privacy, with receipts
 
-1. Download the APK for your device from [GitHub Releases](https://github.com/AdhyanGupta948/shify/releases) (`arm64-v8a` for modern 64-bit ARM Android phones, or the `universal` APK if unsure).
-2. Download the matching `.sha256` file and verify integrity before installing:
-   ```bash
-   sha256sum -c shify-v1.0.0-arm64-v8a.apk.sha256
-   ```
-3. You can use **[Obtainium](https://obtainium.imranr.dev)** to track this GitHub repository and receive automatic update notifications from Releases.
+"Offline" is easy to say, so here's how to check it yourself:
 
-## Building from Source
+- **No network permissions.** The release manifest has no `INTERNET` and no `ACCESS_NETWORK_STATE`. Android can't let an app talk to the network without them. Open Android's App info for SHIFY and look at the permissions list: no network, no exceptions.
+- **No trackers.** No analytics, no crash reporters, no Firebase, no Google Play Services, no ads.
+- **No accounts.** There's nowhere to sign in.
+- **Your files stay yours.** Everything is processed on your device, and the originals are never overwritten.
 
-Requirements:
-- **JDK 21**
-- **Android SDK** (`compileSdk = 35`, `minSdk = 26`, `targetSdk = 35`)
+Want to see it for yourself? With the Android SDK build-tools installed:
 
-Create a `local.properties` file pointing to your Android SDK (already ignored by git):
+```bash
+aapt2 dump permissions shify-v1.0.0-arm64-v8a.apk
+```
+
+## Get it
+
+Grab the APK from **[GitHub Releases](https://github.com/AdhyanGupta948/shify/releases)**:
+
+| File | Pick it if |
+|---|---|
+| `arm64-v8a` (about 32 MB) | You have a normal modern Android phone. This is almost certainly you. |
+| `x86_64` | You're on an emulator or an x86 Chromebook. |
+| `universal` (about 69 MB) | You're not sure. It works everywhere and is just bigger. |
+
+Each APK comes with a `.sha256` file. Check it before you install:
+
+```bash
+# macOS
+shasum -a 256 -c shify-v1.0.0-arm64-v8a.apk.sha256
+
+# Linux
+sha256sum -c shify-v1.0.0-arm64-v8a.apk.sha256
+
+# Windows (PowerShell): compare this output to the .sha256 file by eye
+Get-FileHash .\shify-v1.0.0-arm64-v8a.apk -Algorithm SHA256
+```
+
+Android will ask permission to install apps from your browser or file manager the first time. That's normal for any APK that doesn't come from a store.
+
+**Staying up to date:** GitHub has no auto-update, but **[Obtainium](https://obtainium.imranr.dev)** can watch this repo and ping you when there's a new release.
+
+## Why is the APK so big?
+
+Because FFmpeg lives inside it. That's what makes audio and video conversion work with no internet. The price is a few dozen megabytes. The arm64 build is the slim one.
+
+## Build it yourself
+
+You need **JDK 21** and the **Android SDK** (`compileSdk 35`, `minSdk 26`, `targetSdk 35`).
+
+Tell Gradle where the SDK is (this file is git-ignored):
 
 ```properties
+# local.properties
 sdk.dir=/path/to/Android/sdk
 ```
 
-Run checks and build:
+Then:
 
 ```bash
-# Lint + JVM/Robolectric tests + Debug APK
+# lint + tests + debug APK
 ./gradlew lint test assembleDebug
 
-# R8-minified ABI split & universal Release APKs
+# minified (R8) release APKs: one per ABI, plus a universal one
 ./gradlew assembleRelease
 ```
 
-### Release Signing (Optional)
+Release builds come out **unsigned** by default (`app/build/outputs/apk/release/`). To sign locally, create an untracked `keystore.properties`, or export `SIGNING_KEYSTORE_PATH`, `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS` and `SIGNING_KEY_PASSWORD`.
 
-Release builds stay reproducible and unsigned by default (`app/build/outputs/apk/release/`). To sign locally, create an untracked `keystore.properties` file or export `SIGNING_KEYSTORE_PATH`, `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`, and `SIGNING_KEY_PASSWORD`.
+## Under the hood
 
-## Licensing & FFmpegKit Note
+Kotlin, Jetpack Compose, Room, WorkManager (conversions keep running in a foreground service), and a lot of opinions about type. The design is big heavy letters on near-black violet, with lime for "go" and amber for "dot".
 
-- **App License:** GNU General Public License v3.0 or later ([LICENSE](LICENSE)) (`GPL-3.0-or-later`).
-- **Fonts:** Bundled **Bricolage Grotesque** and **Space Mono** are licensed under **SIL OFL 1.1** (see `LICENSES/`).
-- **FFmpegKit Dependency:** Audio/video conversions use `dev.ffmpegkit-maintained:ffmpeg-kit-full:8.1.9` (dynamically linked **LGPL v3.0** FFmpeg 8.1 LTS built with `--enable-version3` and without `--enable-gpl`, 16 KB ELF page-aligned). This is an independent community fork maintained by **Jokobee** (`https://github.com/ffmpegkit-maintained/ffmpeg`) after `com.arthenica:ffmpeg-kit` was retired from Maven Central in April 2025. Because upstream binaries are published by a solo maintainer fork, SHIFY pins the exact artifact version `8.1.9` in `gradle/libs.versions.toml` and verifies release APKs with `.sha256` checksums.
-- **Full Audit:** See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+## Credits and licences
+
+- **SHIFY** is licensed under **GPL-3.0-or-later**. See [LICENSE](LICENSE).
+- **Fonts:** Bricolage Grotesque and Space Mono, both under the SIL Open Font License 1.1 (texts in [`LICENSES/`](LICENSES)).
+- **FFmpeg:** audio and video use `dev.ffmpegkit-maintained:ffmpeg-kit-full:8.1.9`, a dynamically linked **LGPL v3.0** build of FFmpeg 8.1 (`--enable-version3`, no `--enable-gpl`). It's an independent community fork maintained by [Jokobee](https://github.com/ffmpegkit-maintained/ffmpeg), after the original `com.arthenica:ffmpeg-kit` was retired from Maven Central in April 2025. Since that's a one-person project, SHIFY pins the exact version and publishes SHA-256 checksums for every release APK.
+- Everything else is listed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+Bug reports, ideas and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Found a security problem? Please read [SECURITY.md](SECURITY.md) first, and report it privately.
+
+---
+
+<p align="center">Made by <a href="https://github.com/AdhyanGupta948">Adhyan</a>. Files change shape.</p>
