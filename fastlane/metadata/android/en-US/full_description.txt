@@ -1,0 +1,10 @@
+SHIFY is a privacy-first, strictly offline file conversion app for Android. Any file. A new form.
+
+Every conversion runs directly on your device—no cloud uploads, no accounts, no analytics, and no internet permission declared in the APK.
+
+Features:
+- Image conversion: JPG, PNG, WebP (lossy & lossless), and BMP with EXIF preserve/strip and max-edge resizing.
+- Audio conversion: MP3, WAV, FLAC, AAC, and OGG (Vorbis) with bitrate, sample rate, and channel controls.
+- Video conversion: MP4, MOV, MKV, and WebM with H.264, H.265/HEVC, VP8/VP9, and MPEG-4 codec options, resolution scaling, frame rate control, and audio stream selection.
+- Local Scoped Storage saving: Outputs are saved cleanly as shify_converted_<name>.<ext> into Internal Storage/DCIM/SHIFY Conversations (Audio in Music/SHIFY Conversations) or any user-selected Storage Access Framework folder.
+- File Inspector, Batch Queue, WorkManager background conversions, and Room conversion history.

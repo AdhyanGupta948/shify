@@ -1,0 +1,5 @@
+Initial v1.0.0 release:
+- Offline image (JPG, PNG, WEBP, BMP), audio (MP3, WAV, FLAC, AAC, OGG), and video (MP4, MOV, MKV, WEBM) conversion
+- Automatic shify_converted_<filename>.<ext> naming with duplicate numbering
+- Default public saving in SHIFY Conversations (MediaStore) or custom SAF folder
+- Adaptive & themed launcher icon, AndroidX splash screen, and local Room history log

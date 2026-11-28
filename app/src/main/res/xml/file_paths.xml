@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <files-path name="shifted_files" path="shifted/" />
+    <external-files-path name="shify_external" path="." />
+    <external-path name="shify_dcim" path="DCIM/SHIFY Conversations/" />
+    <external-path name="shify_music" path="Music/SHIFY Conversations/" />
+    <cache-path name="shify_cache" path="transfers/" />
+</paths>

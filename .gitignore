@@ -1,0 +1,38 @@
+# Gradle & Kotlin caches / build outputs
+.gradle/
+.kotlin/
+build/
+*/build/
+app/build/
+
+# Android local & signing configuration (NEVER commit secrets)
+local.properties
+keystore.properties
+google-services.json
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pem
+
+# Compiled Android binaries
+*.apk
+*.ap_
+*.aab
+*.dex
+
+# IDE & OS metadata
+.idea/
+*.iml
+.vscode/
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+*.log
+
+# Local agent tooling & design handoff scratch
+agent tools/
+shify-design/
